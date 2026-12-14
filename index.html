@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>צפיפות שתילה</title>
+<meta name="claude:search" content="סימולציה אינטראקטיבית לחטיבת הביניים על צפיפות שתילה. התלמידים משנים את מספר הצמחים בערוגה ורואים תחרות על אור, על מים ועל מרחב, צמיחה ועלווה. דומה למעבדה וירטואלית בביולוגיה וחקלאות.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f3f6ee;--card:#fff;--ink:#1f2d1c;--mute:#5c6b57;--line:#d5dcc9;--leaf:#3f9a46;--root:#a0683a;--sun:#e8a91c;--water:#2f7fc1;--soil:#8b5e3c;--sky:#dff0fb;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141b12;--card:#1e2a1b;--ink:#e8f0e2;--mute:#a3b39c;--line:#35452f;--leaf:#6cc473;--root:#c99060;--sun:#f0b73a;--water:#5aa8e6;--soil:#5a3d27;--sky:#1c3040}}
+:root[data-theme="dark"]{--bg:#141b12;--card:#1e2a1b;--ink:#e8f0e2;--mute:#a3b39c;--line:#35452f;--leaf:#6cc473;--root:#c99060;--sun:#f0b73a;--water:#5aa8e6;--soil:#5a3d27;--sky:#1c3040}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Rubik,"Segoe UI",Arial,sans-serif;line-height:1.55}
+main{max-width:980px;margin:0 auto;padding:16px}
+h1{font-size:1.7rem;margin:.2em 0 .1em}h2{font-size:1.1rem;margin:0 0 .5em}
+.sub{color:var(--mute);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:260px 1fr;gap:14px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+label{display:block;font-weight:500;margin-top:10px}
+label span{float:left;color:var(--leaf);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--leaf)}
+select{width:100%;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer}
+button.main{background:var(--leaf);color:#fff;border-color:var(--leaf);font-weight:700}
+button.on{background:var(--ink);color:var(--card)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.views{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+svg{width:100%;height:auto;display:block;border-radius:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
+.stat{background:var(--bg);border-radius:8px;padding:8px 10px}.stat b{display:block;font-size:1.3rem}.stat small{color:var(--mute)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%}
+.legend{font-size:.9rem;color:var(--mute);margin-top:6px}
+.table{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:normal;vertical-align:bottom;line-height:1.3}th{font-weight:500}
+ol{padding-inline-start:20px;margin:0}li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<main>
+<h1>🌱 סימולציה לבחינת משמעות צפיפות השתילה של צמחים בערוגה</h1>
+<p class="sub">שתלו צמחים בצפיפויות שונות, הפעילו את הזמן, וגלו מה קורה לאור, למים ולמרחב.</p>
+
+<div class="grid">
+<div class="card">
+<h2>הגדרות הניסוי</h2>
+<label>מספר צמחים בערוגה <span id="nV">6</span></label>
+<input type="range" id="n" min="2" max="30" value="6">
+<label>סוג צמח</label>
+<select id="sp">
+<option value="0">רחב עלים, שורשים רדודים ורחבים</option>
+<option value="1">גבוה וצר, שורשים עמוקים</option>
+<option value="2">בינוני, שורשים מאוזנים</option>
+</select>
+<label>עוצמת השמש <span id="lV">100%</span></label>
+<input type="range" id="light" min="50" max="100" value="100">
+<label>כמות מים בקרקע <span id="wV">100%</span></label>
+<input type="range" id="water" min="40" max="100" value="100">
+<div class="btns">
+<button class="main" id="play">▶ הפעל</button>
+<button id="reset">איפוס</button>
+<button id="save">שמור נתונים לטבלת השוואה</button>
+</div>
+<label>יום <span id="dV">0</span></label>
+<input type="range" id="day" min="0" max="45" value="0">
+</div>
+
+<div class="card">
+<div class="views" role="group" aria-label="תצוגה">
+<button data-v="all" class="on">הכול</button>
+<button data-v="light">☀ אור</button>
+<button data-v="roots">💧 שורשים ומים</button>
+<button data-v="space">↔ ניצול מרחב</button>
+</div>
+<svg id="svg" viewBox="0 0 720 380" role="img" aria-label="חתך של ערוגה עם צמחים"></svg>
+<div class="legend" id="legend"></div>
+<div class="stats">
+<div class="stat"><small>גובה ממוצע</small><b id="sH">–</b></div>
+<div class="stat"><small>עלים לצמח</small><b id="sL">–</b></div>
+<div class="stat"><small>מסה ממוצעת של צמח בודד</small><b id="sM">–</b></div>
+<div class="stat"><small>יבול כולל של הערוגה</small><b id="sT">–</b></div>
+<div class="stat"><small>אור שהצמח מקבל (% מהנדרש)</small><b id="sLi">–</b><div class="bar"><i id="bLi" style="background:var(--sun)"></i></div></div>
+<div class="stat"><small>מים ומינרלים שהצמח מקבל (% מהנדרש)</small><b id="sWa">–</b><div class="bar"><i id="bWa" style="background:var(--water)"></i></div></div>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>טבלת השוואה בין הניסויים השונים</h2>
+<div class="table"><table>
+<thead><tr><th>מס׳ צמחים</th><th>סוג</th><th>מסה ממוצעת של צמח בודד</th><th>גובה ממוצע</th><th>עלים לצמח</th><th>יבול כולל</th><th>אור שהצמח מקבל (% מהנדרש)</th><th>מים שהצמח מקבל (% מהנדרש)</th></tr></thead>
+<tbody id="rows"><tr><td colspan="8">לחצו על ״שמור נתונים לטבלת השוואה״ כדי להוסיף שורה עם תוצאות יום 45.</td></tr></tbody>
+</table></div>
+</div>
+
+</main>
+
+<script>
+(function(){
+var W=720,G=170,$=function(i){return document.getElementById(i)};
+var SP=[{c:1.25,r:1.15,h:.8,d:.6,name:"רחב עלים"},{c:.75,r:.7,h:1.45,d:1.5,name:"גבוה וצר"},{c:1,r:.95,h:1,d:1,name:"בינוני"}];
+var view="all",timer=null,runs=[];
+function cfg(){return{n:+$("n").value,sp:SP[+$("sp").value],spn:+$("sp").value,li:+$("light").value/100,wa:+$("water").value/100}}
+function fmt(x){return Math.round(x*10)/10}
+// simulate to given day, returns state
+function sim(day){
+var c=cfg(),n=c.n,s=W/n,m=[],i;
+var x=[];for(i=0;i<n;i++){x.push((i+.5)*s);m.push(1)}
+var last=null;
+for(var t=0;t<=day;t++){
+last=[];
+for(i=0;i<n;i++){
+var dL=i>0?x[i]-x[i-1]:s*1.6,dR=i<n-1?x[i+1]-x[i]:s*1.6,a=(dL+dR)/2;
+var rc=10+4.5*Math.sqrt(m[i])*c.sp.c,rr=8+5*Math.sqrt(m[i])*c.sp.r;
+var L=Math.min(1,a/(2*rc)),Wt=Math.min(1,a/(2*rr));
+var lf=L*c.li,wf=Wt*c.wa,res=Math.min(lf,wf);
+last.push({x:x[i],m:m[i],rc:rc,rr:rr,L:L,Wt:Wt,lf:lf,wf:wf,res:res,
+h:(18+8*Math.sqrt(m[i])*c.sp.h)*(1+(1-L)*.9)});
+if(t<day){var K=60*Math.pow(res,1.2);m[i]=Math.max(1,m[i]+.2*res*m[i]*Math.max(0,1-m[i]/Math.max(K,1.01)))}
+}}
+return last;
+}
+function leavesOf(p){return Math.round(3+p.m*(.4+.6*p.lf)*(.4+.6*p.wf))}
+function draw(day){
+var P=sim(day),c=cfg(),svg=$("svg"),o="";
+o+='<rect width="720" height="'+G+'" fill="var(--sky)"/>';
+o+='<rect y="'+G+'" width="720" height="210" fill="var(--soil)"/>';
+if(view==="all"||view==="light"){o+='<circle cx="660" cy="34" r="'+(14+14*c.li)+'" fill="var(--sun)" opacity="'+(.5+.5*c.li)+'"/>'}
+var sc=1.5,i;
+// roots first
+for(i=0;i<P.length;i++){var p=P[i],dep=(30+p.rr*1.3*SP[c.spn].d);
+var showR=view!=="light";
+if(showR){var fillOp=view==="roots"?.32:.2;
+o+='<ellipse cx="'+p.x+'" cy="'+G+'" rx="'+p.rr+'" ry="'+Math.min(dep,205)+'" fill="'+(view==="roots"?"var(--water)":"var(--root)")+'" opacity="'+fillOp+'"/>';
+var k;for(k=-2;k<=2;k++){o+='<path d="M'+p.x+' '+G+' Q'+(p.x+k*p.rr*.35)+' '+(G+dep*.6)+' '+(p.x+k*p.rr*.6)+' '+(G+Math.min(dep,200)*.85)+'" stroke="var(--root)" stroke-width="1.5" fill="none" opacity=".9"/>'}}}
+// canopies
+for(i=0;i<P.length;i++){var q=P[i],hh=Math.min(q.h*sc,G-30),cy=G-hh;
+var ry=q.rc*.65;
+if(view==="light"){var shade=1-q.L;o+='<polygon points="'+(q.x-q.rc)+','+cy+' '+(q.x+q.rc)+','+cy+' '+(q.x+q.rc*.9)+','+G+' '+(q.x-q.rc*.9)+','+G+'" fill="#000" opacity="'+(.05+shade*.35)+'"/>'}
+o+='<line x1="'+q.x+'" y1="'+G+'" x2="'+q.x+'" y2="'+cy+'" stroke="var(--leaf)" stroke-width="'+(2+q.m*.05)+'"/>';
+if(view==="space"){o+='<rect x="'+(q.x-W/c.n/2)+'" y="20" width="'+W/c.n+'" height="'+(G+190)+'" fill="none" stroke="var(--ink)" stroke-dasharray="4 4" opacity=".45"/>'}
+var col=q.L<.7?"#7da83a":"var(--leaf)";
+o+='<ellipse cx="'+q.x+'" cy="'+cy+'" rx="'+q.rc+'" ry="'+ry+'" fill="'+col+'" opacity=".72" stroke="var(--leaf)"/>';
+var lv=Math.min(10,Math.max(1,Math.round(leavesOf(q)/5)));
+for(var j=0;j<lv;j++){var ly=G-hh*(.15+.7*j/lv),sd=j%2?1:-1;o+='<ellipse cx="'+(q.x+sd*(5+q.rc*.25))+'" cy="'+ly+'" rx="'+(4+q.rc*.2)+'" ry="3" fill="var(--leaf)" opacity=".85" transform="rotate('+(sd*-20)+' '+(q.x+sd*(5+q.rc*.25))+' '+ly+')"/>'}
+}
+if(view==="space"||view==="all"){o+='<text x="12" y="'+(G+198)+'" fill="#fff" font-size="13">'+(view==="space"?"הקו המקווקו מראה את רצועת המרחב של כל צמח":"")+'</text>'}
+svg.innerHTML=o;
+// stats
+var h=0,l=0,mm=0,Ls=0,Ws=0,n=P.length;
+P.forEach(function(p){h+=p.h;mm+=p.m;l+=leavesOf(p);Ls+=p.L*c.li;Ws+=p.Wt*c.wa});
+$("sH").textContent=fmt(h/n)+" ס״מ";$("sL").textContent=Math.round(l/n);$("sM").textContent=fmt(mm/n)+" גר׳";$("sT").textContent=fmt(mm)+" גר׳";
+$("sLi").textContent=Math.round(Ls/n*100)+"%";$("bLi").style.width=Ls/n*100+"%";
+$("sWa").textContent=Math.round(Ws/n*100)+"%";$("bWa").style.width=Ws/n*100+"%";
+$("dV").textContent=day;
+var lg={all:"עלים בירוק, שורשים בחום. חפיפה בין הצללים או בין אזורי השורשים פירושה תחרות.",light:"צל כהה יותר ליד הצמח = פחות אור. שימו לב שצמחים בצפיפות גבוהה מתארכים כדי להגיע לאור.",roots:"האזור הכחול הוא האדמה שממנה כל צמח שואב מים ומינרלים. כשהאזורים נחפפים, הצמחים מתחרים.",space:"כל צמח מקבל רצועת מרחב. צמח רחב או צר, רדוד או עמוק, מנצל אותה אחרת."};
+$("legend").textContent=lg[view];
+return{n:n,spn:c.spn,mean:mm/n,leaves:l/n,total:mm,h:h/n,L:Ls/n,W:Ws/n};
+}
+function cur(){return draw(+$("day").value)}
+function stop(){clearInterval(timer);timer=null;$("play").textContent="▶ הפעל"}
+$("play").onclick=function(){
+if(timer){stop();return}
+if(+$("day").value>=45)$("day").value=0;
+$("play").textContent="⏸ עצור";
+timer=setInterval(function(){var d=+$("day").value+1;$("day").value=d;cur();if(d>=45)stop()},160);
+};
+$("reset").onclick=function(){stop();$("day").value=0;cur()};
+$("day").oninput=function(){stop();cur()};
+$("n").oninput=function(){$("nV").textContent=this.value;cur()};
+$("light").oninput=function(){$("lV").textContent=this.value+"%";cur()};
+$("water").oninput=function(){$("wV").textContent=this.value+"%";cur()};
+$("sp").onchange=cur;
+document.querySelectorAll(".views button").forEach(function(b){b.onclick=function(){
+document.querySelectorAll(".views button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");view=b.dataset.v;cur()}});
+$("save").onclick=function(){
+var r=draw(45);$("day").value=45;stop();
+runs.push(r);var tb=$("rows");tb.innerHTML="";
+runs.forEach(function(r){var tr=document.createElement("tr");
+[r.n,SP[r.spn].name,fmt(r.mean)+" גר׳",fmt(r.h)+" ס״מ",Math.round(r.leaves),fmt(r.total)+" גר׳",Math.round(r.L*100)+"%",Math.round(r.W*100)+"%"].forEach(function(v){var td=document.createElement("td");td.textContent=v;tr.appendChild(td)});tb.appendChild(tr)});
+};
+cur();
+})();
+</script>
+</body>
+</html>
